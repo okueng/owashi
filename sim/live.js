@@ -50,6 +50,17 @@ const BLOOM_GAP = 0.8;     // and the tubes swell for a crash or a fill at most 
 const D = show.drums;
 let lastGuitar = -10, lastBloom = -10;
 
+// No snare mic: the snare is taken from the overheads instead. An overhead's full-band hits are the snare, the
+// toms and the kick's bleed; the ones that come right after a kick are left out, the rest count as snare strokes.
+// On the stems of 8 Nov 2026 (Kepler, OH L against the snare mic) that caught 79% of the snare strokes and never
+// took a kick alone for one; what else it counts are toms and other strokes. A snare together with a kick is lost.
+// A snare mic counts as there while a channel with the snare role carries any signal (an empty XR18 input reads -90).
+const KICK_BLEED = 0.03;    // an overhead hit this soon after a kick is the kick
+const SAME_STROKE = 0.05;   // two overheads, or an overhead and the snare mic, hearing one stroke
+const SNARE_MIC_FOR = 10;   // seconds a snare mic stays counted as there after it last carried signal
+let snareMicAt = -1e9, snareFromOhAt = -1e9;
+const snareMic = t => t - snareMicAt < SNARE_MIC_FOR;
+
 // While a recording plays the cues, the recording is the band: whatever the mixer hears then (nothing, another
 // song, the room) doesn't steer the lights. The drums in the recording do, replayed in step with it (tick).
 const onRecording = () => follow.value && playing.value;
@@ -68,7 +79,14 @@ function stroke(v, role, band) {
   }
   if (show.autoChoke && role) setAutoChoke(false);   // the band is back
   if (role === 'kick') { D.kick = t; D.kickN++; D.hit = t; D.hitN++; D.lastKickOrSnare = t; }
-  else if (role === 'snare') { D.snare = t; D.snareN++; D.hit = t; D.hitN++; D.lastKickOrSnare = t; }
+  else if (role === 'snare') {
+    if (t - snareFromOhAt > SAME_STROKE) { D.snare = t; D.snareN++; D.hit = t; D.hitN++; D.lastKickOrSnare = t; }
+  } else if (role === 'overheads') {
+    if (!snareMic(t) && t - D.kick > KICK_BLEED && t - D.snare > SAME_STROKE) {
+      snareFromOhAt = t;
+      D.snare = t; D.snareN++; D.hit = t; D.hitN++; D.lastKickOrSnare = t;
+    }
+  }
   else if (role === 'toms' && r === 'all' && !dark && t - lastBloom > BLOOM_GAP) { lastBloom = t; bloom(t, 0.25 + 0.3 * v); }
   else if ((role === 'gtr-left' || role === 'gtr-right') && (r === 'guitar' || r === 'all') && !dark && v >= 0.5 && t - lastGuitar > GUITAR_GAP) {
     lastGuitar = t;
@@ -109,6 +127,7 @@ inputs.levelListeners.add(() => {
   inputs.levels.forEach((db, i) => {
     const role = inputs.roles[i];
     if (!role) return;
+    if (role === 'snare' && db > -75) snareMicAt = t;
     const p = 10 ** (db / 10);
     sum += p; any = true;
     if (role === 'gtr-left' || role === 'gtr-right') { gtrSum += p; anyGtr = true; }
