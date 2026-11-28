@@ -419,12 +419,15 @@ const SCENES = {
     }));
   },
 
-  // The tubes go dark and the band stands in stark silhouette against the two PARs behind the kit, building
-  // dramatic weight and overhead beam height along the chapter timer.
+  // The band stands in stark silhouette against the light behind it, building dramatic weight and overhead beam
+  // height along the chapter timer. With the two PARs behind the kit, they are that light and the tubes only glow
+  // at the foot. Without them (the December 2026 venue) the two back tubes take over: lit top to bottom in the
+  // song's colour, thumping on the kick, with the side tubes dark so the players in front stay black.
   backlight({ t, beat, p, A, B: Bc }) {
     const D = show.drums;
     const kick = D.live ? Math.exp(-(t - D.kick) * 5) : 0.6 * Math.exp(-frac(beat / 2) * 6);
-    V.forEach((f, k) => paint(f, u => mul(A.rgb, 1 - smooth(0.02, 0.14 + 0.12 * p, u)), isBack(k) ? 0.15 + 0.15 * p + 0.65 * kick : 0));
+    if (P.length) V.forEach((f, k) => paint(f, u => mul(A.rgb, 1 - smooth(0.02, 0.14 + 0.12 * p, u)), isBack(k) ? 0.15 + 0.15 * p + 0.65 * kick : 0));
+    else V.forEach((f, k) => paint(f, () => A.rgb, isBack(k) ? Math.min(1, 0.55 + 0.2 * p + 0.35 * kick) : 0));
     line(() => BLACK, 0);
     B.forEach((f, k) => beam(f, {
       pan: SIDE[k] * (30 + 10 * p + 3 * Math.sin(t * 0.1 + k)), tilt: 38 - 10 * p + 2 * Math.sin(t * 0.13 + k * 2),
@@ -569,7 +572,7 @@ export const SCENE_LIST = [
   ['surge', 'Surge', 'c', 'Heavy', 'Fast thrash: crests of light rising up the tubes, beams fanned wide, no flashing'],
   ['glint', 'Glint', 'f', 'Heavy', 'Shred solos: tubes glitter in the song colour, beams crossed high'],
   ['slab', 'Slab', 'q', 'Heavy', 'Big slow chords: solid colour swelling every 2 bars, no flicker'],
-  ['backlight', 'Backlight', 'k', 'Heavy', 'The band in black against the glow at the foot of the back tubes: beams in a still fan'],
+  ['backlight', 'Backlight', 'k', 'Heavy', 'The band in black against the back tubes, lit in the song colour and thumping on the kick; beams in a still fan'],
   ['fan', 'Fan', 'l', 'Heavy', 'The four beams open into a wide fan and close again every 4 bars; tubes almost off'],
   ['riff', 'Riff', '4', 'Heavy', 'Back and side tubes trade beats, white on every downbeat'],
   ['blast', 'Blast', '5', 'Heavy', 'Blast beats: white sparks on sixteenths, beams whipping every beat'],
