@@ -26,6 +26,20 @@ export const inputs = {
 };
 try { inputs.roles = JSON.parse(localStorage.getItem(ROLE_STORE)) || []; } catch { inputs.roles = []; }
 
+// The mixer sends no channel names, so its roles can't be guessed. This is how the band's XR18 is plugged at the
+// December 2026 gig (confirmed by Olivier on 2026-11-28): kick on 1, one overhead on 9, bass on 13, guitar on 14,
+// nothing else. It's put in place once per browser (and whenever the mixer comes up with no role at all); after
+// that the Inputs sheet can change it as before. No channel is the snare: live.js takes it from the overhead.
+const GIG_LAYOUT = 'xr18-2026-11-28', LAYOUT_STORE = 'owashi-sim:input-layout';
+const GIG_ROLES = { 0: 'kick', 8: 'overheads', 12: 'bass', 13: 'gtr-right' };
+function applyGigLayout() {
+  let stamp = null;
+  try { stamp = localStorage.getItem(LAYOUT_STORE); } catch { /* no storage: only fills an empty list */ }
+  if (stamp === GIG_LAYOUT && inputs.roles.some(Boolean)) return;
+  inputs.roles = Array.from({ length: Math.max(inputs.channels, 14) }, (_, i) => GIG_ROLES[i] || '');
+  try { localStorage.setItem(ROLE_STORE, JSON.stringify(inputs.roles)); localStorage.setItem(LAYOUT_STORE, GIG_LAYOUT); } catch { /* for this visit */ }
+}
+
 export function setRole(ch, role) {
   inputs.roles[ch] = role;
   try { localStorage.setItem(ROLE_STORE, JSON.stringify(inputs.roles)); } catch { /* kept for this visit only */ }
@@ -74,6 +88,7 @@ export function onBridgeMessage(m) {
         if ((localStorage.getItem(NAMES_STORE) ?? '') !== key) { inputs.roles = []; localStorage.setItem(NAMES_STORE, key); }
       } catch { /* no storage: the roles are guessed afresh each visit anyway */ }
     }
+    if (a.device && !inputs.names.length) applyGigLayout();
     guessRoles();
     inputs.onChange();
   }
