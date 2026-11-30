@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ōwashi — Press & Booking (EPK)</title>
+<meta name="description" content="Ōwashi — Electronic Press Kit & Fiche Technique. Trio de rock / post-métal progressif instrumental basé en Suisse romande (VD).">
+<meta property="og:title" content="Ōwashi — Press & Booking (EPK)">
+<meta property="og:description" content="Trio de rock / post-métal progressif instrumental basé en Suisse romande. Vidéo live, audio, photos HD et fiche technique.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://owashi.band/press/">
+<meta property="og:image" content="https://owashi.band/assets/press/live-01-owashi-stage-blue.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --surface:rgba(243,242,238,.035);
+    --surface-2:rgba(243,242,238,.06);
+    --fg:#f3f2ee;
+    --fg-2:rgba(243,242,238,.66);
+    --fg-3:rgba(243,242,238,.42);
+    --line:rgba(243,242,238,.12);
+    --line-2:rgba(243,242,238,.24);
+    --font:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --gutter:clamp(20px,4vw,56px);
+    --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  ::selection{background:var(--fg);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+
+  /* ---- Backdrop matching owashi.band ---- */
+  .wall{
+    position:fixed;inset:0;z-index:-1;
+    background:radial-gradient(120% 85% at 50% 18%, #28282b 0%, #161619 42%, #0b0b0c 78%, #050506 100%);
+  }
+  .wall::before{
+    content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:300px 300px;opacity:.14;mix-blend-mode:overlay;
+  }
+
+  /* ---- Top Navigation ---- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(11,11,12,.76);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-block:14px;
+  }
+  .brand-link{display:inline-flex;align-items:center;gap:14px}
+  .brand-link svg{width:96px;height:auto;fill:currentColor}
+  .brand-badge{
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+    color:var(--fg-2);border-left:1px solid var(--line-2);padding-left:14px;
+  }
+  .nav-links{display:flex;align-items:center;gap:22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--fg-2)}
+  .nav-links a:hover{color:var(--fg)}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .top-actions{display:flex;align-items:center;gap:10px}
+  .lang{display:flex;gap:2px;border:1px solid var(--line-2);border-radius:999px;padding:3px}
+  .lang button{
+    appearance:none;background:none;border:0;cursor:pointer;
+    color:var(--fg-3);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;transition:color .15s,background .15s;
+  }
+  .lang button:hover{color:var(--fg)}
+  .lang button.active{color:var(--bg);background:var(--fg)}
+
+  /* ---- Layout ---- */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  section{padding-block:clamp(48px,7vh,88px);border-top:1px solid var(--line)}
+  section.hero{border-top:0;padding-top:clamp(44px,7vh,80px);padding-bottom:clamp(40px,6vh,72px)}
+  .eyebrow{
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;
+    color:var(--fg-3);margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(30px,4.2vw,52px);font-weight:300;line-height:1.15;letter-spacing:-.015em;
+    max-width:22ch;
+  }
+  h1 strong{font-weight:400}
+  h2{
+    font-size:clamp(22px,2.4vw,30px);font-weight:300;line-height:1.25;letter-spacing:-.01em;
+    margin-bottom:24px;
+  }
+  h3{
+    font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
+    color:var(--fg-2);margin-bottom:14px;
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+    border:1px solid var(--line-2);border-radius:999px;background:none;
+    padding:11px 20px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
+    transition:background .2s,color .2s,border-color .2s;white-space:nowrap;
+  }
+  .btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn.primary:hover{background:transparent;color:var(--fg)}
+  .btn svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+  .btn.sm{padding:7px 14px;font-size:10.5px;letter-spacing:.16em}
+
+  /* ---- Hero & Quick Facts ---- */
+  .hero-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+
+  .video-frame{
+    position:relative;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;
+    background:#000;box-shadow:0 32px 90px rgba(0,0,0,.6);aspect-ratio:16/9;
+  }
+  .video-frame video{width:100%;height:100%;object-fit:cover}
+  .video-caption{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+    margin-top:12px;font-size:12.5px;color:var(--fg-3);
+  }
+
+  .facts{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+    margin-top:32px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+  .fact{background:rgba(14,14,16,.92);padding:20px 22px}
+  .fact .k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-3);font-weight:400;margin-bottom:6px}
+  .fact .v{font-size:16px;color:var(--fg);font-weight:400;line-height:1.35}
+  .fact .sub{font-size:12.5px;color:var(--fg-2);margin-top:3px}
+  @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.facts{grid-template-columns:1fr}}
+
+  /* ---- Bio & Lineup ---- */
+  .two-col{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+  @media(max-width:820px){.two-col{grid-template-columns:1fr}}
+  .bio p{font-size:16.5px;color:var(--fg-2);line-height:1.72;max-width:58ch}
+  .bio p + p{margin-top:16px}
+  .bio strong{color:var(--fg);font-weight:400}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tag{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;
+    color:var(--fg-2);border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;
+  }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;
+  }
+  .lineup{list-style:none}
+  .lineup li{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;
+  }
+  .lineup li:last-child{border-bottom:0;padding-bottom:0}
+  .lineup li:first-child{padding-top:0}
+  .lineup .role{color:var(--fg-2);font-size:13px;letter-spacing:.08em}
+
+  .gigs-mini{list-style:none;margin-top:20px}
+  .gigs-mini li{
+    display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .gigs-mini li:last-child{border-bottom:0}
+  .gigs-mini time{font-variant-numeric:tabular-nums;color:var(--fg-2);font-size:12.5px;letter-spacing:.08em}
+  .gigs-mini .city{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-3)}
+
+  /* ---- Audio ---- */
+  .audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+  @media(max-width:740px){.audio-grid{grid-template-columns:1fr}}
+  .track-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .track-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .track-title{font-size:17px;font-weight:400;color:var(--fg)}
+  .track-sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+  .track-card audio{width:100%;height:38px;filter:invert(.92) hue-rotate(180deg);opacity:.88}
+  .sc-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000}
+  .sc-wrap iframe{width:100%;height:166px;border:0;display:block}
+
+  /* ---- Press Photos & Logos ---- */
+  .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media(max-width:860px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.photo-grid{grid-template-columns:1fr}}
+  .photo-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .photo-card .img-box{aspect-ratio:16/9;overflow:hidden;background:#000}
+  .photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+  .photo-card:hover img{transform:scale(1.03)}
+  .photo-card .meta{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:12px 14px;font-size:12.5px;color:var(--fg-2);
+  }
+  .photo-card .dl{
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);
+    border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap;
+  }
+  .photo-card .dl:hover{border-color:var(--fg)}
+
+  .logo-strip{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;
+  }
+  @media(max-width:680px){.logo-strip{grid-template-columns:1fr}}
+  .logo-box{
+    border:1px solid var(--line);border-radius:8px;padding:24px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  }
+  .logo-box.dark{background:#09090b}
+  .logo-box.light{background:#f3f2ee;color:#0b0b0c}
+  .logo-box .preview{display:grid;place-items:center;padding:12px 0}
+  .logo-box .preview img{max-height:54px;width:auto}
+  .logo-box .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+  .logo-box.light .btn{border-color:rgba(11,11,12,.28);color:#0b0b0c}
+  .logo-box.light .btn:hover{background:#0b0b0c;color:#f3f2ee;border-color:#0b0b0c}
+
+  /* ---- Tech Rider & Stage Plot ---- */
+  .rider-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+  .rider-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px;align-items:start}
+  @media(max-width:860px){.rider-grid{grid-template-columns:1fr}}
+  .stage-plot{
+    background:rgba(10,10,12,.9);border:1px solid var(--line);border-radius:8px;padding:20px;
+  }
+  .stage-plot svg{width:100%;height:auto}
+
+  table.patch{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.patch th,table.patch td{
+    text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  table.patch th{
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);font-weight:400;
+  }
+  table.patch td:first-child{font-variant-numeric:tabular-nums;color:var(--fg-3);width:42px}
+  table.patch td strong{color:var(--fg);font-weight:400}
+
+  .callout{
+    margin-top:20px;padding:18px 20px;border-radius:8px;
+    background:linear-gradient(135deg,rgba(82,148,255,.09),rgba(243,242,238,.03));
+    border:1px solid rgba(130,180,255,.24);font-size:14px;color:var(--fg-2);line-height:1.6;
+  }
+  .callout strong{color:var(--fg);font-weight:400}
+
+  /* ---- Contact Footer ---- */
+  .contact-box{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;
+    background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:clamp(24px,4vw,38px);
+  }
+  .contact-box .mail-big{font-size:clamp(22px,2.8vw,34px);font-weight:300;letter-spacing:-.01em}
+  .contact-box .mail-big a{border-bottom:1px solid var(--line-2)}
+  .contact-box .mail-big a:hover{border-color:var(--fg)}
+  .copy-note{font-size:11.5px;color:var(--fg-3);margin-top:6px;min-height:18px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 36px}
+  footer .wrap{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);
+  }
+  footer a:hover{color:var(--fg)}
+
+  /* ---- Clean A4 Print Stylesheet (for 1-page Tech Rider PDF export) ---- */
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff !important;color:#111 !important;font-size:11pt}
+    .wall,.topbar,.no-print,#teaser,#audio,#photos{display:none !important}
+    section{border-top:1px solid #ddd !important;padding-block:14px !important}
+    .card,.stage-plot,.callout,.contact-box{background:#fff !important;border:1px solid #ccc !important;color:#111 !important;box-shadow:none !important}
+    .eyebrow,.fact .k,table.patch th,.lineup .role,.callout{color:#444 !important}
+    h1,h2,h3,strong,table.patch td strong{color:#000 !important}
+    .stage-plot svg text{fill:#111 !important}
+    .stage-plot svg rect,.stage-plot svg circle,.stage-plot svg line{stroke:#333 !important}
+    .print-header{display:flex !important;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:14px}
+    .print-header img{height:30px}
+  }
+  .print-header{display:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wordmark" viewBox="-40 -40 7195 1936">
+      <path d="M172 1088Q172 1211 218 1319Q265 1427 345 1507Q425 1587 532 1634Q640 1680 762 1680Q884 1680 992 1634Q1100 1587 1180 1507Q1261 1427 1308 1319Q1354 1211 1354 1088Q1354 966 1308 858Q1261 751 1180 671Q1100 591 992 544Q884 498 762 498Q640 498 532 544Q425 591 345 671Q265 751 218 858Q172 966 172 1088ZM764 328Q869 328 966 355Q1064 382 1149 432Q1234 482 1304 552Q1373 621 1423 706Q1473 791 1500 890Q1528 988 1528 1094Q1528 1199 1500 1296Q1473 1394 1424 1478Q1374 1563 1304 1632Q1234 1701 1149 1750Q1064 1800 966 1827Q868 1854 762 1854Q656 1854 559 1827Q462 1800 377 1750Q292 1701 222 1632Q153 1562 104 1477Q54 1392 27 1295Q0 1198 0 1092Q0 987 28 889Q55 791 104 706Q154 621 224 552Q293 482 378 432Q463 383 560 356Q658 328 764 328Z"/>
+      <path d="M347 35Q347 0 383 0H1084Q1120 0 1120 35V112Q1120 123 1112 137Q1103 151 1084 151H383Q347 151 347 112Z"/>
+      <path d="M764 952Q793 952 818 963Q844 974 863 993Q882 1012 893 1038Q904 1063 904 1092Q904 1121 893 1146Q882 1172 863 1190Q844 1209 818 1220Q793 1230 764 1230Q735 1230 710 1219Q684 1208 665 1190Q646 1171 635 1146Q624 1121 624 1092Q624 1063 635 1038Q646 1012 665 993Q684 974 710 963Q735 952 764 952Z"/>
+      <path d="M2264 1810Q2260 1818 2252 1825Q2245 1832 2224 1832H2158Q2144 1832 2136 1828Q2129 1825 2124 1820Q2120 1815 2118 1810Q2116 1804 2114 1800L2116 1802L1530 394Q1529 392 1528 388Q1526 380 1526 370Q1526 348 1560 348H1668Q1685 348 1695 356Q1705 364 1710 376Q1725 415 1750 480Q1776 544 1808 626Q1841 707 1878 800Q1916 892 1954 986Q1992 1080 2029 1171Q2066 1262 2098 1339Q2130 1416 2154 1476Q2179 1535 2192 1566Q2202 1540 2220 1494Q2239 1449 2263 1389Q2287 1329 2316 1258Q2345 1187 2376 1110L2078 394Q2077 392 2077 388Q2076 384 2076 370Q2076 348 2110 348H2818Q2852 348 2852 370Q2852 375 2851 382Q2850 389 2848 394L2553 1109Q2584 1186 2613 1258Q2642 1329 2666 1389Q2691 1449 2710 1494Q2729 1540 2740 1566Q2753 1535 2777 1476Q2801 1416 2832 1339Q2863 1262 2900 1171Q2936 1080 2974 986Q3012 892 3049 800Q3086 707 3118 626Q3151 544 3176 480Q3201 415 3216 376V378Q3222 364 3232 356Q3243 348 3260 348H3366Q3402 348 3402 370Q3402 375 3400 382Q3398 389 3398 394L2816 1804Q2816 1806 2815 1807Q2814 1808 2814 1809V1806Q2811 1814 2804 1823Q2797 1832 2774 1832H2706Q2692 1832 2684 1828Q2677 1825 2672 1820Q2668 1815 2666 1810Q2664 1804 2662 1800L2664 1802L2464 1323L2266 1804Q2266 1808 2264 1810ZM2624 490H2304Q2335 569 2376 673Q2418 777 2464 890ZM2266 1806Q2264 1810 2264 1810Z"/>
+      <path d="M3312 1832Q3275 1832 3275 1807Q3275 1793 3276 1789Q3277 1785 3278 1783L3895 374Q3899 366 3906 356Q3913 347 3938 347H3945Q3959 347 3967 350Q3975 354 3979 359Q3983 364 3984 370Q3986 375 3988 378Q4060 554 4138 730Q4215 905 4293 1080Q4371 1256 4448 1432Q4526 1608 4598 1783L4597 1782L4599 1792Q4600 1797 4601 1801Q4602 1805 4602 1807Q4602 1832 4566 1832ZM3519 1656H4358L3940 669Z"/>
+      <path d="M5149 470Q5093 477 5042 504Q4991 531 4952 572Q4912 614 4888 667Q4865 720 4865 778Q4865 827 4886 868Q4907 910 4939 951Q4971 992 5008 1035Q5045 1078 5077 1130Q5109 1182 5130 1246Q5151 1310 5151 1392Q5151 1489 5114 1572Q5078 1654 5017 1716Q4956 1777 4876 1814Q4796 1851 4709 1856Q4694 1856 4684 1847Q4675 1838 4675 1818V1726Q4675 1711 4684 1702Q4694 1692 4709 1692Q4764 1685 4814 1658Q4864 1630 4902 1588Q4940 1546 4962 1494Q4985 1443 4985 1388Q4985 1334 4964 1289Q4943 1244 4911 1202Q4879 1159 4842 1116Q4805 1073 4773 1023Q4741 973 4720 913Q4699 853 4699 776Q4699 679 4736 594Q4773 509 4836 446Q4898 383 4979 346Q5060 308 5149 304Q5164 304 5174 313Q5183 322 5183 342V438Q5183 453 5174 462Q5164 470 5149 470Z"/>
+      <path d="M6437 380Q6437 366 6446 357Q6456 348 6471 348H6573Q6587 348 6598 356Q6609 365 6609 380V1800Q6609 1817 6601 1824Q6593 1832 6573 1832H6471Q6437 1832 6437 1800V1374H5559V1800Q5559 1832 5523 1832H5419Q5387 1832 5387 1800V380Q5387 366 5396 357Q5404 348 5419 348H5525Q5539 348 5549 357Q5559 366 5559 380V772H6437ZM5559 1200H6437V944H5559Z"/>
+      <path d="M6941 380Q6941 366 6950 357Q6958 348 6973 348H7079Q7093 348 7104 356Q7115 365 7115 380V1800Q7115 1817 7106 1824Q7096 1832 7079 1832H6973Q6941 1832 6941 1800Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wall" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand-link" href="../" aria-label="Ōwashi">
+      <svg viewBox="-40 -40 7195 1936"><use href="#wordmark"/></svg>
+      <span class="brand-badge" data-i18n="badge">Press & Booking</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#teaser" data-i18n="nav.live">Live</a>
+      <a href="#bio" data-i18n="nav.bio">Bio</a>
+      <a href="#audio" data-i18n="nav.audio">Audio</a>
+      <a href="#photos" data-i18n="nav.photos">Photos & Logos</a>
+      <a href="#rider" data-i18n="nav.rider">Fiche Technique</a>
+      <a href="#booking" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap print-header">
+    <img src="../assets/press/owashi-logo-dark.png" alt="Ōwashi">
+    <div><strong>Ōwashi</strong> · Fiche Technique & Booking · contact@owashi.band · owashi.band/press</div>
+  </div>
+
+  <!-- HERO + 16:9 LIVE BOOKING TEASER -->
+  <section class="hero" id="teaser">
+    <div class="wrap">
+      <div class="hero-head">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Dossier de presse & Booking · EPK</p>
+          <h1 data-i18n="hero.title"><strong>Ōwashi</strong> — Rock &amp; Post-Métal Progressif Instrumental</h1>
+        </div>
+        <div class="hero-cta no-print">
+          <a class="btn primary" href="mailto:contact@owashi.band?subject=%5BBooking%5D%20%C5%8Cwashi">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+            <span data-i18n="cta.book">Booking / Contact</span>
+          </a>
+          <a class="btn" href="#rider" data-i18n="cta.rider">Fiche Technique</a>
+        </div>
+      </div>
+
+      <!-- To switch to YouTube later: replace <video> with an <iframe> embed -->
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="../assets/press/live-01-owashi-stage-blue.jpg">
+          <source src="../assets/press/owashi-live-teaser.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-caption">
+        <span data-i18n="video.cap">Teaser Live (70 s) — Capté à Pression et Distortions, Renens (28 nov. 2026) · Extraits : Kepler 1-b, FM, Liberated</span>
+        <a href="https://www.instagram.com/owashiband/" target="_blank" rel="noopener" style="color:var(--fg-2);border-bottom:1px solid var(--line-2)" data-i18n="video.reels">Plus de clips sur Instagram ↗</a>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="k" data-i18n="f1.k">Formation</div>
+          <div class="v" data-i18n="f1.v">Trio instrumental</div>
+          <div class="sub" data-i18n="f1.s">Guitare · Basse · Batterie</div>
+        </div>
+        <div class="fact">
+          <div class="k" data-i18n="f2.k">Origine</div>
+          <div class="v" data-i18n="f2.v">Suisse romande (VD)</div>
+          <div class="sub" data-i18n="f2.s">Région lausannoise · Mobile CH/FR</div>
+        </div>
+        <div class="fact">
+          <div class="k" data-i18n="f3.k">Durée du set</div>
+          <div class="v">45–50 min</div>
+          <div class="sub" data-i18n="f3.s">Modulable de 30 à 60 min</div>
+        </div>
+        <div class="fact">
+          <div class="k" data-i18n="f4.k">Scénographie</div>
+          <div class="v" data-i18n="f4.v">Lightshow DMX autonome</div>
+          <div class="sub" data-i18n="f4.s">Optionnel · 1 prise 230V · 10 min</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIO & LINEUP -->
+  <section id="bio">
+    <div class="wrap two-col">
+      <div class="bio">
+        <p class="eyebrow" data-i18n="bio.eyebrow">Présentation</p>
+        <h2 data-i18n="bio.heading">Des compositions qui montent, respirent et frappent.</h2>
+        <p data-i18n="bio.p1">Basé en Suisse romande, <strong>Ōwashi</strong> (« aigle de mer » en japonais) est un trio instrumental à la croisée du <strong>rock progressif</strong>, du <strong>post-métal</strong> et des textures atmosphériques. Sans chant ni bandes préenregistrées, le groupe mise sur la dynamique pure : arpèges suspendus, longues montées hypnotiques et déferlantes de riffs lourds et mélodiques.</p>
+        <p data-i18n="bio.p2">Pensé pour la scène aussi bien en <strong>club intimiste / bar-concert</strong> qu'en <strong>salle équipée</strong>, Ōwashi propose un format compact, rapide à installer, et peut déployer son propre <strong>lightshow DMX synchronisé</strong> (tubes LED, beams et bannière rétroéclairée) pour transformer instantanément n'importe quelle salle.</p>
+        <div class="tags" aria-label="For fans of">
+          <span class="tag" data-i18n="ffo.label">FFO :</span>
+          <span class="tag">Russian Circles</span>
+          <span class="tag">Tool</span>
+          <span class="tag">Pelican</span>
+          <span class="tag">Porcupine Tree</span>
+          <span class="tag">Karnivool</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="lineup.title">Line-up</h3>
+        <ul class="lineup">
+          <li><strong>Cyril</strong><span class="role" data-i18n="r.gt">Guitare &amp; compositions</span></li>
+          <li><strong>Olivier</strong><span class="role" data-i18n="r.bs">Basse &amp; régie lumière</span></li>
+          <li><strong>Romain</strong><span class="role" data-i18n="r.dr">Batterie</span></li>
+        </ul>
+
+        <h3 style="margin-top:28px" data-i18n="dates.title">Dates récentes &amp; à venir</h3>
+        <ul class="gigs-mini">
+          <li><time>28.11.2026</time><span>Pression et Distortions</span><span class="city">Renens</span></li>
+          <li><time>24.04.2027</time><span>La Syncope</span><span class="city">Morges</span></li>
+        </ul>
+        <p style="margin-top:14px;font-size:13px;color:var(--fg-3)" data-i18n="dates.open">Disponible pour premières parties, plateaux partagés ou soirées complètes en Suisse romande (2026–2027).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section id="audio" class="no-print">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="audio.eyebrow">Écouter</p>
+      <h2 data-i18n="audio.heading">Extraits live &amp; studio</h2>
+
+      <div class="audio-grid">
+        <div class="track-card">
+          <div class="track-meta">
+            <span class="track-title">FM — Apex (Live)</span>
+            <span class="track-sub">Renens · 2026 · 0:54</span>
+          </div>
+          <audio controls preload="none" src="../assets/press/owashi-fm-apex-live.mp3"></audio>
+        </div>
+        <div class="track-card">
+          <div class="track-meta">
+            <span class="track-title">New Land — Retour au thème (Live)</span>
+            <span class="track-sub">Renens · 2026 · 0:52</span>
+          </div>
+          <audio controls preload="none" src="../assets/press/owashi-new-land-live.mp3"></audio>
+        </div>
+      </div>
+
+      <div class="sc-wrap">
+        <iframe
+          title="Kepler 1-b — Ōwashi (SoundCloud)"
+          loading="lazy"
+          allow="autoplay; encrypted-media"
+          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/owashi-band-official/kepler-1b&color=%23f3f2ee&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS PHOTOS & LOGOS -->
+  <section id="photos" class="no-print">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="photos.eyebrow">Visuels haute définition</p>
+      <h2 data-i18n="photos.heading">Photos presse &amp; logos (libres de droits pour affiches / réseaux)</h2>
+
+      <div class="photo-grid" id="photoGrid"></div>
+
+      <div class="logo-strip">
+        <div class="logo-box dark">
+          <div class="preview"><img src="../assets/press/owashi-logo-white.png" alt="Logo Ōwashi blanc"></div>
+          <div class="actions">
+            <span data-i18n="logo.white">Logo blanc (pour fonds sombres)</span>
+            <div style="display:flex;gap:8px">
+              <a class="btn sm" href="../assets/press/owashi-logo-white.png" download="owashi-logo-white.png">PNG</a>
+              <a class="btn sm" href="../assets/logo.svg" download="owashi-logo-white.svg">SVG</a>
+            </div>
+          </div>
+        </div>
+        <div class="logo-box light">
+          <div class="preview"><img src="../assets/press/owashi-logo-dark.png" alt="Logo Ōwashi noir"></div>
+          <div class="actions">
+            <span data-i18n="logo.dark">Logo noir (pour fonds clairs)</span>
+            <div style="display:flex;gap:8px">
+              <a class="btn sm" href="../assets/press/owashi-logo-dark.png" download="owashi-logo-dark.png">PNG</a>
+              <a class="btn sm" href="../assets/logo-dark.svg" download="owashi-logo-dark.svg">SVG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH RIDER & STAGE PLOT -->
+  <section id="rider">
+    <div class="wrap">
+      <div class="rider-head">
+        <div>
+          <p class="eyebrow" data-i18n="rider.eyebrow">Technique</p>
+          <h2 style="margin-bottom:0" data-i18n="rider.heading">Fiche technique &amp; plan de scène</h2>
+        </div>
+        <button type="button" class="btn no-print" onclick="window.print()">
+          <svg viewBox="0 0 24 24"><path d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8zm3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM18 3H6v4h12z"/></svg>
+          <span data-i18n="rider.print">Imprimer / PDF (A4)</span>
+        </button>
+      </div>
+
+      <div class="rider-grid">
+        <!-- SVG STAGE PLOT -->
+        <div class="stage-plot">
+          <h3 data-i18n="plot.title">Plan de scène (emprise min. 4 m × 3 m)</h3>
+          <svg viewBox="0 0 560 360" role="img" aria-label="Plan de scène Ōwashi">
+            <!-- Stage border -->
+            <rect x="20" y="20" width="520" height="292" rx="10" fill="none" stroke="rgba(243,242,238,.25)" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <text x="280" y="42" text-anchor="middle" fill="rgba(243,242,238,.45)" font-size="11" letter-spacing="3">FOND DE SCÈNE · BANNIÈRE ŌWASHI (2.4 m)</text>
+
+            <!-- Optional COB LED Tubes -->
+            <line x1="88" y1="62" x2="88" y2="108" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+            <line x1="192" y1="54" x2="192" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+            <line x1="368" y1="54" x2="368" y2="100" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+            <line x1="472" y1="62" x2="472" y2="108" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+            <text x="140" y="72" text-anchor="middle" fill="#93c5fd" font-size="9.5" letter-spacing="1">COB LED (opt.)</text>
+            <text x="420" y="72" text-anchor="middle" fill="#93c5fd" font-size="9.5" letter-spacing="1">COB LED (opt.)</text>
+
+            <!-- Drums (Center Back) -->
+            <rect x="218" y="64" width="124" height="86" rx="8" fill="rgba(243,242,238,.06)" stroke="rgba(243,242,238,.5)" stroke-width="1.5"/>
+            <circle cx="280" cy="112" r="22" fill="none" stroke="rgba(243,242,238,.45)" stroke-width="1.5"/>
+            <text x="280" y="88" text-anchor="middle" fill="#f3f2ee" font-size="13" font-weight="500">ROMAIN</text>
+            <text x="280" y="138" text-anchor="middle" fill="rgba(243,242,238,.65)" font-size="10.5">Batterie (acoustique)</text>
+
+            <!-- Bass (Stage Right = Left from FOH) -->
+            <rect x="64" y="168" width="140" height="82" rx="8" fill="rgba(243,242,238,.06)" stroke="rgba(243,242,238,.5)" stroke-width="1.5"/>
+            <text x="134" y="196" text-anchor="middle" fill="#f3f2ee" font-size="13" font-weight="500">OLIVIER</text>
+            <text x="134" y="214" text-anchor="middle" fill="rgba(243,242,238,.68)" font-size="10.5">Basse 5c · Darkglass Anagram</text>
+            <text x="134" y="232" text-anchor="middle" fill="rgba(243,242,238,.48)" font-size="10">DI XLR (ou ampli basse) + 230V</text>
+
+            <!-- Guitar (Stage Left = Right from FOH) -->
+            <rect x="356" y="168" width="140" height="82" rx="8" fill="rgba(243,242,238,.06)" stroke="rgba(243,242,238,.5)" stroke-width="1.5"/>
+            <text x="426" y="196" text-anchor="middle" fill="#f3f2ee" font-size="13" font-weight="500">CYRIL</text>
+            <text x="426" y="214" text-anchor="middle" fill="rgba(243,242,238,.68)" font-size="10.5">Guitare · Pedalboard + Ampli</text>
+            <text x="426" y="232" text-anchor="middle" fill="rgba(243,242,238,.48)" font-size="10">1× SM57 / e906 (ou DI) + 230V</text>
+
+            <!-- Monitors -->
+            <polygon points="104,284 164,284 156,266 112,266" fill="rgba(243,242,238,.12)" stroke="rgba(243,242,238,.45)" stroke-width="1.2"/>
+            <text x="134" y="300" text-anchor="middle" fill="rgba(243,242,238,.55)" font-size="9.5">Wedge 1</text>
+
+            <polygon points="250,174 310,174 302,158 258,158" fill="rgba(243,242,238,.12)" stroke="rgba(243,242,238,.45)" stroke-width="1.2"/>
+            <text x="280" y="190" text-anchor="middle" fill="rgba(243,242,238,.55)" font-size="9.5">Wedge 2 (Drums)</text>
+
+            <polygon points="396,284 456,284 448,266 404,266" fill="rgba(243,242,238,.12)" stroke="rgba(243,242,238,.45)" stroke-width="1.2"/>
+            <text x="426" y="300" text-anchor="middle" fill="rgba(243,242,238,.55)" font-size="9.5">Wedge 3</text>
+
+            <!-- Audience label -->
+            <text x="280" y="344" text-anchor="middle" fill="rgba(243,242,238,.55)" font-size="12" letter-spacing="5">PUBLIC / FAÇADE (FOH)</text>
+          </svg>
+
+          <div class="callout" data-i18n="rider.lights">
+            <strong>Option Lightshow Autonome (idéal bars &amp; petits clubs) :</strong> Ōwashi peut apporter son propre kit lumière DMX/LED synchronisé (4 tubes verticaux COB + 4 mini-beams + bannière Ōwashi). Fonctionne sur <strong>1 seule prise 230V / 10A</strong>, installation en <strong>10 min</strong>, aucune gestion requise pour le technicien de la salle.
+          </div>
+        </div>
+
+        <!-- PATCH LIST -->
+        <div class="card">
+          <h3 data-i18n="patch.title">Patch &amp; besoins techniques</h3>
+          <table class="patch">
+            <thead>
+              <tr>
+                <th>Ch</th>
+                <th data-i18n="patch.src">Source</th>
+                <th data-i18n="patch.mic">Micro / DI conseillé</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td><strong>Kick</strong></td><td>Beta 52 / D112 / B91</td></tr>
+              <tr><td>02</td><td><strong>Snare</strong></td><td>SM57 (top)</td></tr>
+              <tr><td>03</td><td><strong>Hi-Hat</strong> <span style="color:var(--fg-3)">(club)</span></td><td>Condensateur petite membrane</td></tr>
+              <tr><td>04–05</td><td><strong>Toms</strong> <span style="color:var(--fg-3)">(club)</span></td><td>e604 / MD421 (2–3 toms)</td></tr>
+              <tr><td>06–07</td><td><strong>Overheads L/R</strong></td><td>Paire condensateurs (1× OH ok en bar)</td></tr>
+              <tr><td>08</td><td><strong>Basse (Olivier)</strong></td><td>XLR direct (Darkglass Anagram) ou DI</td></tr>
+              <tr><td>09</td><td><strong>Guitare (Cyril)</strong></td><td>SM57 / e906 devant baffle</td></tr>
+              <tr><td>—</td><td><strong>Chant</strong></td><td data-i18n="patch.novox">Aucun (100 % instrumental · 1 micro annonce optionnel)</td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:20px;font-size:13.5px;color:var(--fg-2);line-height:1.65" data-i18n="patch.notes">
+            <strong>Format Bar / Café-Concert :</strong> autonome possible en 4 canaux (Kick, OH, Basse XLR, Guitare) voire en sono minimale. Changeover rapide (~15 min). Partage de batterie et baffles sans problème pour les plateaux multi-groupes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING CONTACT -->
+  <section id="booking">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Booking &amp; Presse</p>
+          <div class="mail-big"><a href="mailto:contact@owashi.band">contact@owashi.band</a></div>
+          <p class="copy-note" id="copyNote"></p>
+        </div>
+        <div class="hero-cta no-print">
+          <button type="button" class="btn primary" id="copyEmailBtn" data-i18n="contact.copy">Copier l'e-mail</button>
+          <a class="btn" href="https://www.instagram.com/owashiband/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="https://soundcloud.com/owashi-band-official" target="_blank" rel="noopener">SoundCloud</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <div class="wrap">
+    <a href="../" data-i18n="footer.home">← Retour sur owashi.band</a>
+    <span>© 2026 Ōwashi · Suisse romande</span>
+  </div>
+</footer>
+
+<script>
+// ---- PRESS PHOTOS LIST ----
+// Easy to update! When the audience photographer sends their photos, drop them into assets/press/
+// and add or swap entries in this array.
+const PRESS_PHOTOS = [
+  { file: 'live-01-owashi-stage-blue.jpg',  fr: 'Live Renens — Scène & lightshow bleu',   en: 'Live Renens — Stage & cyan lightshow' },
+  { file: 'live-04-liberated-frontline.jpg',fr: 'Live Renens — Duo scène & public',       en: 'Live Renens — Frontline & crowd haze' },
+  { file: 'live-02-liberated-crimson.jpg',  fr: 'Live Renens — Batterie & bannière',      en: 'Live Renens — Drums & crimson banner' },
+  { file: 'live-03-frontline-haze.jpg',     fr: 'Live Renens — FM Apex (ambiance bleue)', en: 'Live Renens — FM Apex (blue wash)' },
+  { file: 'live-05-newland-amber.jpg',      fr: 'Live Renens — New Land (ambre & bleu)',  en: 'Live Renens — New Land (amber & blue)' },
+  { file: '../band-2026.jpg',               fr: 'Photo promo trio (2026)',                en: 'Band promo portrait (2026)', pos: 'center 26%' }
+];
+
+const I18N = {
+  fr: {
+    'badge': 'Press & Booking',
+    'nav.live': 'Live',
+    'nav.bio': 'Bio',
+    'nav.audio': 'Audio',
+    'nav.photos': 'Photos & Logos',
+    'nav.rider': 'Fiche Technique',
+    'nav.contact': 'Contact',
+    'hero.eyebrow': 'Dossier de presse & Booking · EPK',
+    'hero.title': '<strong>Ōwashi</strong> — Rock &amp; Post-Métal Progressif Instrumental',
+    'cta.book': 'Booking / Contact',
+    'cta.rider': 'Fiche Technique',
+    'video.cap': 'Teaser Live (70 s) — Capté à Pression et Distortions, Renens (28 nov. 2026) · Extraits : Kepler 1-b, FM, Liberated',
+    'video.reels': 'Plus de clips sur Instagram ↗',
+    'f1.k': 'Formation', 'f1.v': 'Trio instrumental', 'f1.s': 'Guitare · Basse · Batterie',
+    'f2.k': 'Origine', 'f2.v': 'Suisse romande (VD)', 'f2.s': 'Région lausannoise · Mobile CH/FR',
+    'f3.k': 'Durée du set', 'f3.s': 'Modulable de 30 à 60 min',
+    'f4.k': 'Scénographie', 'f4.v': 'Lightshow DMX autonome', 'f4.s': 'Optionnel · 1 prise 230V · 10 min',
+    'bio.eyebrow': 'Présentation',
+    'bio.heading': 'Des compositions qui montent, respirent et frappent.',
+    'bio.p1': 'Basé en Suisse romande, <strong>Ōwashi</strong> (« aigle de mer » en japonais) est un trio instrumental à la croisée du <strong>rock progressif</strong>, du <strong>post-métal</strong> et des textures atmosphériques. Sans chant ni bandes préenregistrées, le groupe mise sur la dynamique pure : arpèges suspendus, longues montées hypnotiques et déferlantes de riffs lourds et mélodiques.',
+    'bio.p2': 'Pensé pour la scène aussi bien en <strong>club intimiste / bar-concert</strong> qu\'en <strong>salle équipée</strong>, Ōwashi propose un format compact, rapide à installer, et peut déployer son propre <strong>lightshow DMX synchronisé</strong> (tubes LED, beams et bannière rétroéclairée) pour transformer instantanément n\'importe quelle salle.',
+    'ffo.label': 'FFO :',
+    'lineup.title': 'Line-up',
+    'r.gt': 'Guitare &amp; compositions',
+    'r.bs': 'Basse &amp; régie lumière',
+    'r.dr': 'Batterie',
+    'dates.title': 'Dates récentes &amp; à venir',
+    'dates.open': 'Disponible pour premières parties, plateaux partagés ou soirées complètes en Suisse romande (2026–2027).',
+    'audio.eyebrow': 'Écouter',
+    'audio.heading': 'Extraits live &amp; studio',
+    'photos.eyebrow': 'Visuels haute définition',
+    'photos.heading': 'Photos presse &amp; logos (libres de droits pour affiches / réseaux)',
+    'photo.dl': 'Télécharger HD',
+    'logo.white': 'Logo blanc (pour fonds sombres)',
+    'logo.dark': 'Logo noir (pour fonds clairs)',
+    'rider.eyebrow': 'Technique',
+    'rider.heading': 'Fiche technique &amp; plan de scène',
+    'rider.print': 'Imprimer / PDF (A4)',
+    'plot.title': 'Plan de scène (emprise min. 4 m × 3 m)',
+    'rider.lights': '<strong>Option Lightshow Autonome (idéal bars &amp; petits clubs) :</strong> Ōwashi peut apporter son propre kit lumière DMX/LED synchronisé (4 tubes verticaux COB + 4 mini-beams + bannière Ōwashi). Fonctionne sur <strong>1 seule prise 230V / 10A</strong>, installation en <strong>10 min</strong>, aucune gestion requise pour le technicien de la salle.',
+    'patch.title': 'Patch &amp; besoins techniques',
+    'patch.src': 'Source',
+    'patch.mic': 'Micro / DI conseillé',
+    'patch.novox': 'Aucun (100 % instrumental · 1 micro annonce optionnel)',
+    'patch.notes': '<strong>Format Bar / Café-Concert :</strong> autonome possible en 4 canaux (Kick, OH, Basse XLR, Guitare) voire en sono minimale. Changeover rapide (~15 min). Partage de batterie et baffles sans problème pour les plateaux multi-groupes.',
+    'contact.eyebrow': 'Booking &amp; Presse',
+    'contact.copy': 'Copier l\'e-mail',
+    'contact.copied': 'contact@owashi.band copié dans le presse-papiers.',
+    'footer.home': '← Retour sur owashi.band'
+  },
+  en: {
+    'badge': 'Press & Booking',
+    'nav.live': 'Live',
+    'nav.bio': 'Bio',
+    'nav.audio': 'Audio',
+    'nav.photos': 'Photos & Logos',
+    'nav.rider': 'Tech Rider',
+    'nav.contact': 'Contact',
+    'hero.eyebrow': 'Electronic Press Kit & Booking · EPK',
+    'hero.title': '<strong>Ōwashi</strong> — Instrumental Progressive Rock &amp; Post-Metal',
+    'cta.book': 'Booking / Contact',
+    'cta.rider': 'Tech Rider',
+    'video.cap': 'Live Teaser (70 s) — Captured at Pression et Distortions, Renens (Nov 28, 2026) · Excerpts: Kepler 1-b, FM, Liberated',
+    'video.reels': 'More live clips on Instagram ↗',
+    'f1.k': 'Lineup', 'f1.v': 'Instrumental trio', 'f1.s': 'Guitar · Bass · Drums',
+    'f2.k': 'Based in', 'f2.v': 'Lausanne / Vaud (CH)', 'f2.s': 'Available across Switzerland & EU',
+    'f3.k': 'Set length', 'f3.s': 'Flexible 30 to 60 min',
+    'f4.k': 'Production', 'f4.v': 'Self-contained DMX rig', 'f4.s': 'Optional · 1× 230V outlet · 10 min setup',
+    'bio.eyebrow': 'Biography',
+    'bio.heading': 'Original compositions that climb, breathe and hit hard.',
+    'bio.p1': 'Based in French-speaking Switzerland, <strong>Ōwashi</strong> ("sea eagle" in Japanese) is an instrumental trio bridging <strong>progressive rock</strong>, <strong>post-metal</strong> and atmospheric textures. With zero vocals and zero backing tracks, the band thrives on raw dynamics: suspended clean arpeggios, hypnotic builds and crushing melodic surges.',
+    'bio.p2': 'Built equally for <strong>intimate music bars</strong> and <strong>full club stages</strong>, Ōwashi runs a compact, fast-changeover setup and can bring its own <strong>plug-and-play synced DMX lightshow</strong> (vertical COB LED tubes, mini-beams and backlit banner) to elevate any room with zero extra work for house tech.',
+    'ffo.label': 'FFO:',
+    'lineup.title': 'Lineup',
+    'r.gt': 'Guitar &amp; songwriting',
+    'r.bs': 'Bass &amp; lighting design',
+    'r.dr': 'Drums',
+    'dates.title': 'Recent &amp; upcoming dates',
+    'dates.open': 'Open for support slots, local co-bills or full shows across Switzerland (2026–2027).',
+    'audio.eyebrow': 'Listen',
+    'audio.heading': 'Live &amp; studio tracks',
+    'photos.eyebrow': 'High-resolution assets',
+    'photos.heading': 'Press photos &amp; logos (cleared for posters &amp; social media)',
+    'photo.dl': 'Download HD',
+    'logo.white': 'White logo (for dark backgrounds)',
+    'logo.dark': 'Dark logo (for light backgrounds)',
+    'rider.eyebrow': 'Technical',
+    'rider.heading': 'Tech rider &amp; stage plot',
+    'rider.print': 'Print / Save PDF (A4)',
+    'plot.title': 'Stage plot (min. footprint 4 m × 3 m)',
+    'rider.lights': '<strong>Optional Self-Contained Lightshow (ideal for bars &amp; small clubs):</strong> Ōwashi can bring a synced DMX/LED rig (4× vertical COB tubes + 4× mini-beams + Ōwashi banner). Runs off <strong>a single 230V / 10A outlet</strong>, sets up in <strong>10 min</strong>, zero house lighting tech required.',
+    'patch.title': 'Input list &amp; stage needs',
+    'patch.src': 'Source',
+    'patch.mic': 'Preferred mic / DI',
+    'patch.novox': 'None (100% instrumental · 1 optional talkback mic)',
+    'patch.notes': '<strong>Small Bar / Café-Concert format:</strong> easily runs on 4 channels (Kick, OH, Bass XLR, Guitar) or minimal PA. Fast ~15 min changeover; happy to share drums and cabs on multi-band bills.',
+    'contact.eyebrow': 'Booking &amp; Press',
+    'contact.copy': 'Copy email',
+    'contact.copied': 'contact@owashi.band copied to clipboard.',
+    'footer.home': '← Back to owashi.band'
+  }
+};
+
+let currentLang = 'fr';
+
+function renderPhotos(lang) {
+  const grid = document.getElementById('photoGrid');
+  const dlLabel = I18N[lang]['photo.dl'];
+  grid.innerHTML = PRESS_PHOTOS.map(p => {
+    const src = `../assets/press/${p.file}`;
+    const fname = p.file.split('/').pop();
+    const pos = p.pos ? `style="object-position:${p.pos}"` : '';
+    return `
+      <figure class="photo-card">
+        <div class="img-box"><img src="${src}" alt="${p[lang]}" loading="lazy" ${pos}></div>
+        <figcaption class="meta">
+          <span>${p[lang]}</span>
+          <a class="dl" href="${src}" download="${fname}">${dlLabel}</a>
+        </figcaption>
+      </figure>
+    `;
+  }).join('');
+}
+
+function applyLang(lang) {
+  currentLang = I18N[lang] ? lang : 'fr';
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const t = I18N[currentLang][el.dataset.i18n];
+    if (t != null) el.innerHTML = t;
+  });
+  document.querySelectorAll('.lang button').forEach(b => {
+    const on = b.dataset.lang === currentLang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  });
+  renderPhotos(currentLang);
+  try { localStorage.setItem('owashi-lang', currentLang); } catch(e){}
+}
+
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('contact@owashi.band'); } catch(e){}
+  document.getElementById('copyNote').textContent = I18N[currentLang]['contact.copied'];
+});
+
+let initLang = 'fr';
+try {
+  const stored = localStorage.getItem('owashi-lang');
+  if (stored === 'en' || stored === 'fr') initLang = stored;
+} catch(e){}
+applyLang(initLang);
+</script>
+</body>
+</html>

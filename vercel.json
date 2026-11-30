@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/sim", "destination": "/sim/", "permanent": true }
+    { "source": "/sim", "destination": "/sim/", "permanent": true },
+    { "source": "/press", "destination": "/press/", "permanent": true },
+    { "source": "/epk", "destination": "/press/", "permanent": false }
   ]
 }
