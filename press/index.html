@@ -17,6 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  @font-face{
+    font-family:"JostMacronFix";
+    src:local("Avenir Next"),local("Avenir"),local("Helvetica Neue"),local("Segoe UI"),local("Roboto"),local("Arial");
+    unicode-range:U+014C,U+014D;
+    font-weight:300 500;
+  }
   :root{
     --bg:#0b0b0c;
     --surface:rgba(243,242,238,.035);
@@ -26,7 +32,7 @@
     --fg-3:rgba(243,242,238,.42);
     --line:rgba(243,242,238,.12);
     --line-2:rgba(243,242,238,.24);
-    --font:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font:"JostMacronFix","Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
     --gutter:clamp(20px,4vw,56px);
     --max:1160px;
   }
@@ -75,9 +81,9 @@
     font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
     color:var(--fg-2);border-left:1px solid var(--line-2);padding-left:14px;
   }
-  .nav-links{display:flex;align-items:center;gap:22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--fg-2)}
+  .nav-links{display:flex;align-items:center;gap:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--fg-2);white-space:nowrap}
   .nav-links a:hover{color:var(--fg)}
-  @media(max-width:860px){.nav-links{display:none}}
+  @media(max-width:1040px){.nav-links{display:none}}
 
   .top-actions{display:flex;align-items:center;gap:10px}
   .lang{display:flex;gap:2px;border:1px solid var(--line-2);border-radius:999px;padding:3px}
