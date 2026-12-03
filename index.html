@@ -122,6 +122,24 @@
     --fo:1;--so:0;--zoom:1;--shift:0px;--sw:13;--fade:1;--ui:1;
     --lx:50vw;--ly:40vh;--sx:0px;--sy:10px;
   }
+  /* ambient live concert haze behind the hero wordmark; dissolves as you fly through the Ō */
+  .hero-bg{
+    position:absolute;inset:0;pointer-events:none;overflow:hidden;
+    opacity:calc(var(--fo) * .56);
+    background:url("assets/hero-bg-poster.jpg") center/cover no-repeat;
+    will-change:opacity;
+  }
+  .hero-bg video{
+    width:100%;height:100%;object-fit:cover;
+    transform:scale(1.03);
+    filter:contrast(1.06) brightness(.84);
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(72% 60% at 50% 48%, rgba(11,11,12,.16) 0%, rgba(11,11,12,.64) 72%, rgba(11,11,12,.96) 100%),
+      linear-gradient(180deg, rgba(11,11,12,.52) 0%, rgba(11,11,12,.10) 24%, rgba(11,11,12,.20) 74%, var(--bg) 100%);
+  }
   /* stage haze: one soft backlight behind the sign, panned slowly toward the pointer */
   .haze{
     position:absolute;left:0;top:0;width:150vmax;height:150vmax;
@@ -130,7 +148,7 @@
     opacity:var(--fo);pointer-events:none;will-change:transform;
   }
   @media(prefers-reduced-motion:no-preference){
-    .haze{animation:hazeon 2.6s ease}
+    .hero-bg,.haze{animation:hazeon 2.6s ease}
     @keyframes hazeon{from{opacity:0}}
   }
   .hero .inner{position:relative}
@@ -181,6 +199,8 @@
     .hero-wrap{height:auto}
     .hero-wrap{margin-bottom:0}
     .hero{position:static;height:auto;min-height:100svh}
+    .hero-bg{opacity:.32}
+    .hero-bg video{display:none}
     .haze{display:none}
   }
 
@@ -376,6 +396,11 @@
 
   <div class="hero-wrap">
   <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <video autoplay loop muted playsinline preload="metadata" poster="assets/hero-bg-poster.jpg">
+        <source src="assets/hero-bg.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="haze" aria-hidden="true"></div>
     <div class="inner">
       <h1 class="wordmark" aria-label="Ōwashi">
@@ -716,6 +741,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wrap = document.querySelector('.hero-wrap');
   const hero = document.querySelector('.hero');
+  const bgVid = hero.querySelector('.hero-bg video');
   const wm = hero.querySelector('.wordmark');   // untransformed box of the hero mark
   const root = document.documentElement;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -732,6 +758,10 @@
     const s = hero.style;
     s.setProperty('--fo', (1 - hollow).toFixed(3));
     hero.classList.toggle('hollow', hollow >= 1);
+    if (bgVid) {
+      if (hollow >= 1 && !bgVid.paused) bgVid.pause();
+      else if (hollow < 1 && bgVid.paused) bgVid.play().catch(() => {});
+    }
     s.setProperty('--so', (Math.min(1, hollow * 1.6) * (1 - span(zoom, .55, 1))).toFixed(3));
     const z = 1 + zoom * 3.4;
     s.setProperty('--zoom', z.toFixed(4));
