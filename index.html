@@ -231,6 +231,38 @@
     .gigs .venue{grid-row:2;grid-column:1;margin-top:-4px}
     .gigs .cal{grid-row:2;grid-column:2;justify-self:end;align-self:center;margin-top:-4px}
   }
+  .live-gallery{
+    margin-top:clamp(36px,5vh,56px);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  .live-gallery figure{
+    position:relative;overflow:hidden;border-radius:6px;
+    border:1px solid var(--line);background:#000;
+    aspect-ratio:4/3;
+    box-shadow:0 24px 64px rgba(0,0,0,.45);
+  }
+  .live-gallery figure.wide{
+    grid-column:1 / -1;
+    aspect-ratio:16/9;
+  }
+  .live-gallery img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .live-gallery figure:hover img{transform:scale(1.022)}
+  .live-gallery-foot{
+    margin-top:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);font-weight:400;
+  }
+  .live-gallery-foot a{color:var(--fg-2);border-bottom:1px solid var(--line-2);padding-bottom:1px;transition:color .2s,border-color .2s}
+  .live-gallery-foot a:hover{color:var(--fg);border-color:var(--fg)}
+  @media(max-width:640px){
+    .live-gallery{grid-template-columns:1fr;gap:12px}
+    .live-gallery figure.wide{aspect-ratio:16/10}
+  }
 
   /* ---- Listen ---- */
   .player{
@@ -377,6 +409,24 @@
         <li><time datetime="2026-11-28">28 nov. 2026</time><span class="venue">Pression et Distortions</span><span class="city">Crissier</span></li>
         <li><time datetime="2027-04-24">24 avr. 2027</time><span class="venue">La Syncope</span><span class="city">Morges</span></li>
       </ul>
+      <div class="live-gallery">
+        <figure class="wide">
+          <img src="assets/press/crissier-01-trio-crimson.jpg" width="1920" height="1081" loading="lazy" decoding="async"
+            alt="Ōwashi en concert à Pression et Distortions, Crissier — trio sous éclairage rouge et ambre" data-i18n-alt="live.alt1">
+        </figure>
+        <figure>
+          <img src="assets/press/crissier-02-trio-blue-crowd.jpg" width="1920" height="1440" loading="lazy" decoding="async"
+            alt="Ōwashi sur scène devant le public sous faisceaux bleus à Crissier" data-i18n-alt="live.alt2">
+        </figure>
+        <figure>
+          <img src="assets/press/crissier-04-drums-bass.jpg" width="1920" height="1440" loading="lazy" decoding="async"
+            alt="Romain à la batterie et Olivier à la basse sous la bannière Ōwashi" data-i18n-alt="live.alt3">
+        </figure>
+      </div>
+      <div class="live-gallery-foot">
+        <span data-i18n="live.caption">Live · Pression et Distortions, Crissier (2026)</span>
+        <a href="press/#photos" data-i18n="live.more">Photos &amp; dossier de presse ↗</a>
+      </div>
     </div>
   </section>
 
@@ -443,6 +493,11 @@
       'band.alt': 'Ōwashi : Cyril, Olivier et Romain devant une façade vitrée',
       'band.text': "Le groupe s'est construit autour des compositions originales de <strong>Cyril</strong> (guitare) ; <strong>Olivier</strong> (basse) et <strong>Romain</strong> (batterie) enrichissent chaque morceau de leurs influences et sensibilités.",
       'live.cal': '+ Agenda',
+      'live.caption': 'Live · Pression et Distortions, Crissier (2026)',
+      'live.more': 'Photos &amp; dossier de presse ↗',
+      'live.alt1': 'Ōwashi en concert à Pression et Distortions, Crissier — trio sous éclairage rouge et ambre',
+      'live.alt2': 'Ōwashi sur scène devant le public sous faisceaux bleus à Crissier',
+      'live.alt3': 'Romain à la batterie et Olivier à la basse sous la bannière Ōwashi',
       'contact.text': 'Concerts, presse, projets :',
       'contact.epk': 'Dossier de presse (EPK)',
       'footer.loc': 'Suisse romande'
@@ -455,6 +510,11 @@
       'band.alt': 'Ōwashi: Cyril, Olivier and Romain in front of a glass façade',
       'band.text': 'The band came together around the original compositions of <strong>Cyril</strong> (guitar); <strong>Olivier</strong> (bass) and <strong>Romain</strong> (drums) bring their own influences and sensibilities to every track.',
       'live.cal': '+ Calendar',
+      'live.caption': 'Live · Pression et Distortions, Crissier (2026)',
+      'live.more': 'Press photos &amp; EPK ↗',
+      'live.alt1': 'Ōwashi live at Pression et Distortions, Crissier — full trio in crimson and amber haze',
+      'live.alt2': 'Ōwashi performing on stage in front of the crowd under blue beams in Crissier',
+      'live.alt3': 'Romain on drums and Olivier on bass beneath the Ōwashi banner',
       'contact.text': 'Shows, press, projects:',
       'contact.epk': 'Press kit (EPK)',
       'footer.loc': 'Switzerland'
@@ -467,6 +527,11 @@
       'band.alt': 'Ōwashi：Cyril、Olivier、Romain',
       'band.text': 'バンドは<strong>Cyril</strong>（ギター）のオリジナル曲を軸に結成され、<strong>Olivier</strong>（ベース）と<strong>Romain</strong>（ドラム）がそれぞれの感性と影響を各曲に注ぎ込んでいる。',
       'live.cal': '+ カレンダー',
+      'live.caption': 'ライブ · Pression et Distortions, Crissier (2026)',
+      'live.more': 'ライブ写真・プレスキット ↗',
+      'live.alt1': 'Ōwashi ライブ（Crissier）— 赤とアンバーの照明の中のトリオ',
+      'live.alt2': 'Ōwashi ライブ（Crissier）— 青いビームと観客の前のステージ',
+      'live.alt3': 'Ōwashi バナーの下で演奏するRomain（ドラム）とOlivier（ベース）',
       'contact.text': 'ライブ、取材、プロジェクトのご相談：',
       'contact.epk': 'プレスキット (EPK)',
       'footer.loc': 'スイス'
